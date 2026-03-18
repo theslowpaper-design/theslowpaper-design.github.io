@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이현영 — Portfolio</title>
+<style>
+/* ════════════════════════════════════════
+   RESET & BASE
+════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:       #000000;
+  --surface:  #080808;
+  --border:   #141414;
+  --text:     #e0e0e0;
+  --muted:    #444;
+  --gap:      2px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Apple SD Gothic Neo', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 48px;
+  background: rgba(0,0,0,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.scrolled { border-bottom-color: var(--border); }
+
+.nav-logo {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+.hero-title {
+  font-size: clamp(52px, 8vw, 108px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #fff;
+  margin-bottom: 36px;
+}
+.hero-title em {
+  font-style: italic;
+  color: #333;
+}
+
+.hero-desc {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 380px;
+  line-height: 1.8;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 48px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #2a2a2a;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: #222;
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%   { transform: scaleY(0); transform-origin: top; }
+  50%  { transform: scaleY(1); transform-origin: top; }
+  51%  { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════ */
+section { padding: 100px 0; }
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  padding: 0 48px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.section-title {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.section-count { font-size: 11px; color: #222; }
+
+/* ════════════════════════════════════════
+   WORK GRID — tight, no gap edge-to-edge
+════════════════════════════════════════ */
+#work { background: #000; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  padding: 0;
+}
+
+/* ── Card ── */
+.card {
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: #080808;
+}
+
+.card.wide  { grid-column: span 2; }
+.card.wide3 { grid-column: span 3; }
+.card.tall  { grid-row: span 2; }
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter 0.4s;
+  filter: brightness(0.92);
+}
+.card.wide  .card-image { aspect-ratio: 2 / 1; }
+.card.wide3 .card-image { aspect-ratio: 3 / 1; }
+.card.tall  .card-image { aspect-ratio: 1 / 2; }
+
+.card:hover .card-image {
+  transform: scale(1.05);
+  filter: brightness(0.75);
+}
+
+/* Placeholder */
+.card-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #1c1c1c;
+  text-transform: uppercase;
+  transition: background 0.3s;
+}
+.card:hover .card-placeholder { background: #0a0a0a !important; }
+.card.wide  .card-placeholder { aspect-ratio: 2 / 1; }
+.card.wide3 .card-placeholder { aspect-ratio: 3 / 1; }
+.card.tall  .card-placeholder { aspect-ratio: 1 / 2; }
+
+/* Overlay */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.card-info {
+  transform: translateY(6px);
+  opacity: 0;
+  transition: transform 0.3s, opacity 0.25s;
+}
+.card:hover .card-info { transform: translateY(0); opacity: 1; }
+
+.card-title {
+  font-size: 13px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.card-category {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+}
+
+.card-num {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.15);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card:hover .card-num { opacity: 1; }
+
+/* ════════════════════════════════════════
+   ABOUT
+════════════════════════════════════════ */
+#about {
+  background: #000;
+  padding: 100px 48px;
+  border-top: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.about-text h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin-bottom: 28px;
+  color: #fff;
+}
+.about-text p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+
+.about-details { display: flex; flex-direction: column; gap: 36px; }
+
+.detail-group h4 {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #2a2a2a;
+  margin-bottom: 14px;
+}
+.detail-group ul { list-style: none; }
+.detail-group li {
+  font-size: 13px;
+  color: #3a3a3a;
+  padding: 8px 0;
+  border-bottom: 1px solid #0f0f0f;
+  display: flex;
+  justify-content: space-between;
+}
+.detail-group li span { color: #2a2a2a; font-size: 11px; }
+
+/* ════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════ */
+#contact {
+  background: #000;
+  padding: 100px 48px;
+  border-top: 1px solid var(--border);
+}
+
+.contact-inner { max-width: 680px; }
+.contact-inner h2 {
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 48px;
+  color: #fff;
+}
+.contact-inner h2 em { font-style: italic; color: #222; }
+
+.contact-links { display: flex; flex-direction: column; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.contact-link:hover { color: #fff; }
+.contact-link::after { content: '↗'; font-size: 16px; opacity: 0.4; }
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer {
+  padding: 28px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #0d0d0d;
+}
+footer p { font-size: 11px; color: #222; letter-spacing: 0.08em; }
+
+/* ════════════════════════════════════════
+   LIGHTBOX
+════════════════════════════════════════ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.97);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.lightbox.active { opacity: 1; pointer-events: all; }
+.lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+.lightbox-close {
+  position: absolute;
+  top: 24px; right: 32px;
+  font-size: 20px;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lightbox-close:hover { color: #fff; }
+.lightbox-caption {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #333;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .work-grid { grid-template-columns: repeat(3, 1fr); }
+  .card.wide3 { grid-column: span 3; }
+  .card.wide  { grid-column: span 2; }
+}
+@media (max-width: 768px) {
+  nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+  #hero { padding: 0 24px 64px; }
+  .section-header { padding: 0 24px 16px; }
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .card.wide, .card.wide3, .card.tall { grid-column: span 1; grid-row: span 1; }
+  #about, #contact { padding: 80px 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  footer { padding: 24px; flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ───────────────────────────────── -->
+<nav id="nav">
+  <div class="nav-logo">이현영</div><!-- ✏️ 이름 -->
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────── -->
+<section id="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Graphic Designer — Seoul</p><!-- ✏️ -->
+    <h1 class="hero-title">
+      Design that<br>
+      <em>speaks</em><br>for itself.
+    </h1>
+    <p class="hero-desc">브랜드의 이야기를 시각적 언어로 풀어내는 그래픽 디자이너.</p><!-- ✏️ -->
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── WORK ───────────────────────────────── -->
+<section id="work">
+  <div class="section-header">
+    <span class="section-title">Selected Work</span>
+    <span class="section-count" id="work-count"></span>
+  </div>
+
+  <!--
+    ✏️ 이미지 교체 방법:
+    card-placeholder div 를 아래처럼 교체하세요:
+    <img class="card-image" src="images/파일명.jpg" alt="프로젝트명">
+
+    카드 크기 옵션:
+    .card       → 1×1 정사각형
+    .card.wide  → 2×1 가로형
+    .card.wide3 → 3×1 파노라마
+    .card.tall  → 1×2 세로형
+  -->
+
+  <div class="work-grid" id="work-grid">
+
+    <div class="card wide" data-title="한백산악회 30년사" data-cat="Editorial Design">
+      <div class="card-num">01</div>
+      <div class="card-placeholder" style="background:#090909"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">한백산악회 30년사</p>
+        <p class="card-category">Editorial Design</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 02" data-cat="Brand Identity">
+      <div class="card-num">02</div>
+      <div class="card-placeholder" style="background:#070710"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 02</p>
+        <p class="card-category">Brand Identity</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 03" data-cat="Poster Design">
+      <div class="card-num">03</div>
+      <div class="card-placeholder" style="background:#070d07"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 03</p>
+        <p class="card-category">Poster Design</p>
+      </div></div>
+    </div>
+
+    <div class="card tall" data-title="프로젝트 04" data-cat="Typography">
+      <div class="card-num">04</div>
+      <div class="card-placeholder" style="background:#0d0707"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 04</p>
+        <p class="card-category">Typography</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 05" data-cat="Print Design">
+      <div class="card-num">05</div>
+      <div class="card-placeholder" style="background:#08080d"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 05</p>
+        <p class="card-category">Print Design</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 06" data-cat="Graphic Design">
+      <div class="card-num">06</div>
+      <div class="card-placeholder" style="background:#0d0a07"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 06</p>
+        <p class="card-category">Graphic Design</p>
+      </div></div>
+    </div>
+
+    <div class="card wide3" data-title="프로젝트 07" data-cat="Campaign">
+      <div class="card-num">07</div>
+      <div class="card-placeholder" style="background:#090909"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 07</p>
+        <p class="card-category">Campaign</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 08" data-cat="Illustration">
+      <div class="card-num">08</div>
+      <div class="card-placeholder" style="background:#080d0a"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 08</p>
+        <p class="card-category">Illustration</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 09" data-cat="Packaging">
+      <div class="card-num">09</div>
+      <div class="card-placeholder" style="background:#0a0808"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 09</p>
+        <p class="card-category">Packaging</p>
+      </div></div>
+    </div>
+
+    <div class="card wide" data-title="프로젝트 10" data-cat="Editorial Design">
+      <div class="card-num">10</div>
+      <div class="card-placeholder" style="background:#080808"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 10</p>
+        <p class="card-category">Editorial Design</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 11" data-cat="Brand Identity">
+      <div class="card-num">11</div>
+      <div class="card-placeholder" style="background:#090710"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 11</p>
+        <p class="card-category">Brand Identity</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 12" data-cat="Poster Design">
+      <div class="card-num">12</div>
+      <div class="card-placeholder" style="background:#070a07"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 12</p>
+        <p class="card-category">Poster Design</p>
+      </div></div>
+    </div>
+
+    <div class="card tall" data-title="프로젝트 13" data-cat="Print Design">
+      <div class="card-num">13</div>
+      <div class="card-placeholder" style="background:#0c0707"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 13</p>
+        <p class="card-category">Print Design</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 14" data-cat="Graphic Design">
+      <div class="card-num">14</div>
+      <div class="card-placeholder" style="background:#07090d"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 14</p>
+        <p class="card-category">Graphic Design</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 15" data-cat="Typography">
+      <div class="card-num">15</div>
+      <div class="card-placeholder" style="background:#0d0c07"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 15</p>
+        <p class="card-category">Typography</p>
+      </div></div>
+    </div>
+
+    <div class="card wide" data-title="프로젝트 16" data-cat="Campaign">
+      <div class="card-num">16</div>
+      <div class="card-placeholder" style="background:#090909"></div>
+      <div class="card-overlay"><div class="card-info">
+        <div class="card-title">프로젝트 16</div>
+        <p class="card-category">Campaign</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 17" data-cat="Illustration">
+      <div class="card-num">17</div>
+      <div class="card-placeholder" style="background:#070d0d"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 17</p>
+        <p class="card-category">Illustration</p>
+      </div></div>
+    </div>
+
+    <div class="card" data-title="프로젝트 18" data-cat="Packaging">
+      <div class="card-num">18</div>
+      <div class="card-placeholder" style="background:#0a0707"></div>
+      <div class="card-overlay"><div class="card-info">
+        <p class="card-title">프로젝트 18</p>
+        <p class="card-category">Packaging</p>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────── -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-title">About</span>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>그래픽 디자인으로<br>이야기를 만듭니다.</h2><!-- ✏️ -->
+      <p>브랜드 아이덴티티부터 편집 디자인까지, 시각적 언어로 메시지를 전달합니다.</p><!-- ✏️ -->
+      <p>좋은 디자인은 보는 사람이 느끼기 전에 이미 작동한다고 믿어요.</p><!-- ✏️ -->
+    </div>
+    <div class="about-details">
+      <div class="detail-group">
+        <h4>Services</h4>
+        <ul>
+          <li>브랜드 아이덴티티 <span>Brand</span></li><!-- ✏️ -->
+          <li>편집 디자인 <span>Editorial</span></li>
+          <li>인쇄물 디자인 <span>Print</span></li>
+          <li>포스터 / 타이포그래피 <span>Poster</span></li>
+        </ul>
+      </div>
+      <div class="detail-group">
+        <h4>Tools</h4>
+        <ul>
+          <li>Adobe InDesign</li><!-- ✏️ -->
+          <li>Adobe Illustrator</li>
+          <li>Adobe Photoshop</li>
+          <li>Procreate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────── -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-title">Contact</span>
+  </div>
+  <div class="contact-inner">
+    <h2>함께 작업<br><em>해요.</em></h2><!-- ✏️ -->
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:2nd.yhy@gmail.com">2nd.yhy@gmail.com</a><!-- ✏️ -->
+      <a class="contact-link" href="#" target="_blank">Instagram</a><!-- ✏️ -->
+      <a class="contact-link" href="#" target="_blank">Behance</a><!-- ✏️ -->
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────── -->
+<footer>
+  <p>© 2025 이현영</p>
+  <p>Seoul, Korea</p><!-- ✏️ -->
+</footer>
+
+<!-- ── LIGHTBOX ───────────────────────────── -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lb-close">✕</span>
+  <img id="lb-img" src="" alt="">
+  <p class="lightbox-caption" id="lb-caption"></p>
+</div>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll', () =>
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40));
+
+// Work count
+const cards = document.querySelectorAll('.card');
+document.getElementById('work-count').textContent = `(${String(cards.length).padStart(2,'0')})`;
+
+// Lightbox
+const lightbox  = document.getElementById('lightbox');
+const lbImg     = document.getElementById('lb-img');
+const lbCaption = document.getElementById('lb-caption');
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    const img = card.querySelector('img.card-image');
+    if (!img) return;
+    lbImg.src = img.src;
+    lbCaption.textContent = card.dataset.title + '  ·  ' + card.dataset.cat;
+    lightbox.classList.add('active');
+  });
+});
+
+document.getElementById('lb-close').addEventListener('click', close);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+function close() { lightbox.classList.remove('active'); }
+
+// Fade-in on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.05 });
+
+cards.forEach((card, i) => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = `opacity 0.55s ${i * 0.04}s, transform 0.55s ${i * 0.04}s`;
+  io.observe(card);
+});
+</script>
+</body>
+</html>
